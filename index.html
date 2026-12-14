@@ -11,17 +11,34 @@
       --border: #30363d;
       --accent: #58a6ff;
       --accent2: #7ee787;
+      --gold: #f0b429;
       --text: #e6edf3;
       --muted: #8b949e;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: 'Segoe UI', system-ui, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    section { max-width: 900px; margin: 0 auto; padding: 70px 24px; }
+
+    /* NAVBAR fixa com glassmorphism */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 24px;
+      background: rgba(13,17,23,0.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .logo { font-weight: 700; color: var(--accent); font-size: 1.1rem; }
+    nav ul { display: flex; gap: 18px; list-style: none; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
+    nav a:hover { color: var(--accent2); }
+
+    section { max-width: 920px; margin: 0 auto; padding: 70px 24px; }
     h2 { font-size: 1.8rem; margin-bottom: 28px; color: var(--accent); }
     h2::after {
       content: ""; display: block; width: 50px; height: 3px;
@@ -30,11 +47,12 @@
 
     /* HERO com efeito de digitação */
     .hero {
-      min-height: 80vh; display: flex; flex-direction: column;
+      min-height: 85vh; display: flex; flex-direction: column;
       justify-content: center; align-items: center; text-align: center;
       background: radial-gradient(circle at top, #1a2332, var(--bg));
+      padding: 40px 20px;
     }
-    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
     .hero .type {
       font-family: 'Courier New', monospace; font-size: 1.2rem;
       color: var(--accent2); overflow: hidden; white-space: nowrap;
@@ -63,8 +81,8 @@
     }
     .skill.show .fill { width: var(--w); }
 
-    /* CARDS de projetos */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    /* CARDS genéricos */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 24px; transition: 0.3s; text-decoration: none; color: var(--text);
@@ -73,10 +91,31 @@
     .card h3 { color: var(--accent); margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.95rem; }
 
+    /* DESTAQUES de investimento (gold) */
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; text-align: center;
+    }
+    .stat-box .num { font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+    .stat-box .label { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
     footer { text-align: center; padding: 40px; color: var(--muted); border-top: 1px solid var(--border); }
+    a { color: var(--accent); }
   </style>
 </head>
 <body>
+
+  <nav>
+    <span class="logo">&lt;Caio /&gt;</span>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#estudos">Estudos</a></li>
+      <li><a href="#investimentos">Investimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
 
   <header class="hero">
     <h1>Olá! Eu sou o <span style="color:var(--accent)">Caio</span> 👋</h1>
@@ -86,7 +125,7 @@
 
   <section id="sobre" class="fade">
     <h2>Sobre mim</h2>
-    <p>Estudante de 14 anos do <strong>IFPR – Campus Foz do Iguaçu</strong>, me preparando no curso Partiu IF e explorando o mundo da programação. Curto games, animes e filmes, e também produzo conteúdo geek.</p>
+    <p>Estudante de 14 anos do <strong>IFPR – Campus Foz do Iguaçu</strong>, me preparando no curso Partiu IF e explorando o mundo da programação. Curto games, animes e filmes, e também gosto de aprender sobre finanças e tecnologia no tempo livre.</p>
   </section>
 
   <section id="skills" class="fade">
@@ -105,22 +144,76 @@
         <h3>Portfólio 🌐</h3>
         <p>Este site — feito com HTML e CSS, publicado no GitHub Pages.</p>
       </a>
-      <a class="card" href="#" target="_blank">
-        <h3>Canal Dark 🎬</h3>
-        <p>Conteúdo sobre músicas de games e animes (em breve).</p>
+      <a class="card" href="#estudos">
+        <h3>Jornada de Estudos 📚</h3>
+        <p>Do Partiu IF ao mundo dev: meu plano de aprendizado contínuo.</p>
       </a>
+      <a class="card" href="#investimentos">
+        <h3>Jornada de Investidor 📈</h3>
+        <p>Construindo mentalidade financeira desde cedo.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="estudos" class="fade">
+    <h2>Jornada de Estudos 📚</h2>
+    <p>Não basta só codar — tem que ter método. Aqui está o que estou estudando e como:</p>
+    <div class="grid" style="margin-top:24px;">
+      <div class="card" style="text-decoration:none;">
+        <h3>🎯 Onde estudo</h3>
+        <p><strong>Partiu IF</strong> — curso preparatório para o IFPR (Campus Foz do Iguaçu).</p>
+        <p style="margin-top:8px;">Aulas às seg, qua e sex à tarde + colégio de manhã.</p>
+      </div>
+      <div class="card" style="text-decoration:none;">
+        <h3>💻 O que já estou aprendendo</h3>
+        <p>HTML & CSS • GitHub e versionamento • Lógica de programação</p>
+      </div>
+      <div class="card" style="text-decoration:none;">
+        <h3>🚀 Próximos passos</h3>
+        <p>JavaScript → Python → Projetos práticos → Contribuir no GitHub</p>
+      </div>
+      <div class="card" style="text-decoration:none;">
+        <h3>📖 Como estudo</h3>
+        <p>Documentação oficial • YouTube • Projetos pequenos toda semana • Anotações no GitHub</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="investimentos" class="fade">
+    <h2>Jornada de Investidor 📈</h2>
+    <p>Acredito que aprender sobre dinheiro cedo é tão importante quanto aprender a programar. Estou começando pequeno, mas com consistência e foco em longo prazo.</p>
+
+    <div class="grid" style="margin-top:24px;">
+      <div class="stat-box"><div class="num">R$ 150</div><div class="label">Capital inicial investido</div></div>
+      <div class="stat-box"><div class="num">+ R$ 200</div><div class="label">Aporte planejado (próximo mês)</div></div>
+      <div class="stat-box"><div class="num">8 meses</div><div class="label">Horizonte da meta</div></div>
+    </div>
+
+    <div class="grid" style="margin-top:24px;">
+      <div class="card" style="text-decoration:none;">
+        <h3>🏦 Onde invisto</h3>
+        <p><strong>Banco Inter</strong> — começando com renda fixa (CDB, Tesouro) pra entender o básico antes de arriscar.</p>
+      </div>
+      <div class="card" style="text-decoration:none;">
+        <h3>🧠 O que estou aprendendo</h3>
+        <p>Juros compostos • Inflação • Risco x retorno • Reserva de emergência</p>
+      </div>
+      <div class="card" style="text-decoration:none;">
+        <h3>🎯 Minha filosofia</h3>
+        <p>Consistência &gt; rapidez. Aprender antes de arriscar. Pensar no longo prazo.</p>
+      </div>
     </div>
   </section>
 
   <section id="contato" class="fade">
     <h2>Contato</h2>
-    <p>📧 <a href="mailto:caio.emanoel.leperes@gmail.com" style="color:var(--accent)">caio.emanoel.leperes@gmail.com</a></p>
+    <p>📧 <a href="mailto:caio.emanoel.leperes@gmail.com">caio.emanoel.leperes@gmail.com</a></p>
+    <p style="margin-top:8px;">🐙 <a href="https://github.com/CaioEmanoelLeperes" target="_blank">github.com/CaioEmanoelLeperes</a></p>
   </section>
 
   <footer>Feito com 💙 por Caio Emanoel Leperes · 2026</footer>
 
   <script>
-    // Ativa fade-in e barras quando a seção aparece na tela
     const obs = new IntersectionObserver((e)=>e.forEach(x=>{
       if(x.isIntersecting){ x.target.classList.add('show'); }
     }), {threshold:0.2});
