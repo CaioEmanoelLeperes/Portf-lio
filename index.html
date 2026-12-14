@@ -3,65 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Caio Emanoel Leperes | Portfólio</title>
+  <title>Caio | Portfólio</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-    body { background: #0d1117; color: #e6edf3; line-height: 1.6; }
-    .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
-    .hero { text-align: center; padding: 60px 0; }
-    .hero h1 { font-size: 2.5rem; color: #58a6ff; margin-bottom: 10px; }
-    .hero p { font-size: 1.2rem; color: #8b949e; }
-    section { margin: 40px 0; }
-    h2 { color: #7ee787; margin-bottom: 20px; border-bottom: 2px solid #30363d; padding-bottom: 10px; }
-    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
-    .skill-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; text-align: center; }
-    .skill-card h3 { color: #58a6ff; }
-    .project { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin: 15px 0; }
-    .project h3 { color: #7ee787; margin-bottom: 10px; }
-    .project a { color: #58a6ff; text-decoration: none; }
-    footer { text-align: center; padding: 30px; color: #8b949e; border-top: 1px solid #30363d; margin-top: 40px; }
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent2: #7ee787;
+      --text: #e6edf3;
+      --muted: #8b949e;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    section { max-width: 900px; margin: 0 auto; padding: 70px 24px; }
+    h2 { font-size: 1.8rem; margin-bottom: 28px; color: var(--accent); }
+    h2::after {
+      content: ""; display: block; width: 50px; height: 3px;
+      background: var(--accent2); margin-top: 8px; border-radius: 3px;
+    }
+
+    /* HERO com efeito de digitação */
+    .hero {
+      min-height: 80vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      background: radial-gradient(circle at top, #1a2332, var(--bg));
+    }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); }
+    .hero .type {
+      font-family: 'Courier New', monospace; font-size: 1.2rem;
+      color: var(--accent2); overflow: hidden; white-space: nowrap;
+      border-right: 3px solid var(--accent2); width: 0;
+      animation: typing 3s steps(30) 0.5s forwards, blink 0.7s infinite;
+    }
+    @keyframes typing { to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .hero .btn {
+      margin-top: 30px; padding: 12px 28px; border-radius: 30px;
+      background: var(--accent); color: #000; text-decoration: none;
+      font-weight: 600; transition: 0.3s;
+    }
+    .hero .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(88,166,255,0.4); }
+
+    /* FADE-IN ao rolar */
+    .fade { opacity: 0; transform: translateY(30px); transition: 0.8s; }
+    .fade.show { opacity: 1; transform: none; }
+
+    /* SKILLS com barras */
+    .skill { margin-bottom: 18px; }
+    .skill .bar { background: var(--card); border-radius: 10px; height: 10px; overflow: hidden; }
+    .skill .fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0; border-radius: 10px; transition: width 1.2s ease;
+    }
+    .skill.show .fill { width: var(--w); }
+
+    /* CARDS de projetos */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; transition: 0.3s; text-decoration: none; color: var(--text);
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-5px); }
+    .card h3 { color: var(--accent); margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    footer { text-align: center; padding: 40px; color: var(--muted); border-top: 1px solid var(--border); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
-      <h1>Caio Emanoel Leperes</h1>
-      <p>Estudante de Tecnologia da Informação</p>
-    </section>
 
-    <section>
-      <h2>Sobre Mim</h2>
-      <p>Estudante do curso Preparatório Partiu IF, já matriculado no IFPR Campus Foz do Iguaçu. Apaixonado por programação e tecnologia, buscando constantemente aprender e desenvolver habilidades na área de desenvolvimento web.</p>
-    </section>
+  <header class="hero">
+    <h1>Olá! Eu sou o <span style="color:var(--accent)">Caio</span> 👋</h1>
+    <p class="type">Estudante • Futuro Dev • Geek 🎮</p>
+    <a href="#projetos" class="btn">Ver projetos ↓</a>
+  </header>
 
-    <section>
-      <h2>Habilidades</h2>
-      <div class="skills">
-        <div class="skill-card"><h3>HTML</h3></div>
-        <div class="skill-card"><h3>CSS</h3></div>
-        <div class="skill-card"><h3>JavaScript</h3></div>
-        <div class="skill-card"><h3>Git/GitHub</h3></div>
-      </div>
-    </section>
+  <section id="sobre" class="fade">
+    <h2>Sobre mim</h2>
+    <p>Estudante de 14 anos do <strong>IFPR – Campus Foz do Iguaçu</strong>, me preparando no curso Partiu IF e explorando o mundo da programação. Curto games, animes e filmes, e também produzo conteúdo geek.</p>
+  </section>
 
-    <section>
-      <h2>Projetos</h2>
-      <div class="project">
-        <h3>Portfólio Pessoal</h3>
-        <p>Este site! Desenvolvido com HTML e CSS puro, hospedado no GitHub Pages.</p>
-        <p><a href="https://github.com/CaioEmanoelLeperes/portfolio">Ver no GitHub →</a></p>
-      </div>
-    </section>
+  <section id="skills" class="fade">
+    <h2>Skills</h2>
+    <div class="skill"><span>HTML</span><div class="bar"><div class="fill" style="--w:80%"></div></div></div>
+    <div class="skill"><span>CSS</span><div class="bar"><div class="fill" style="--w:65%"></div></div></div>
+    <div class="skill"><span>JavaScript</span><div class="bar"><div class="fill" style="--w:30%"></div></div></div>
+    <div class="skill"><span>Python</span><div class="bar"><div class="fill" style="--w:25%"></div></div></div>
+    <div class="skill"><span>Pacote Office</span><div class="bar"><div class="fill" style="--w:70%"></div></div></div>
+  </section>
 
-    <section>
-      <h2>Contato</h2>
-      <p>📧 caio.emanoel.leperes@gmail.com</p>
-      <p>🔗 <a href="https://github.com/CaioEmanoelLeperes" style="color: #58a6ff;">GitHub</a></p>
-    </section>
+  <section id="projetos" class="fade">
+    <h2>Projetos</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/CaioEmanoelLeperes/Portf-lio" target="_blank">
+        <h3>Portfólio 🌐</h3>
+        <p>Este site — feito com HTML e CSS, publicado no GitHub Pages.</p>
+      </a>
+      <a class="card" href="#" target="_blank">
+        <h3>Canal Dark 🎬</h3>
+        <p>Conteúdo sobre músicas de games e animes (em breve).</p>
+      </a>
+    </div>
+  </section>
 
-    <footer>
-      <p>© 2026 Caio Emanoel Leperes</p>
-    </footer>
-  </div>
+  <section id="contato" class="fade">
+    <h2>Contato</h2>
+    <p>📧 <a href="mailto:caio.emanoel.leperes@gmail.com" style="color:var(--accent)">caio.emanoel.leperes@gmail.com</a></p>
+  </section>
+
+  <footer>Feito com 💙 por Caio Emanoel Leperes · 2026</footer>
+
+  <script>
+    // Ativa fade-in e barras quando a seção aparece na tela
+    const obs = new IntersectionObserver((e)=>e.forEach(x=>{
+      if(x.isIntersecting){ x.target.classList.add('show'); }
+    }), {threshold:0.2});
+    document.querySelectorAll('.fade, .skill').forEach(el=>obs.observe(el));
+  </script>
 </body>
 </html>
